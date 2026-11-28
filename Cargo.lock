@@ -337,9 +337,9 @@ dependencies = [
 
 [[package]]
 name = "joaju-graph"
-version = "0.1.0-dev.32+20261103.36387fd"
+version = "0.1.0-dev.34+20261127.f1fd522"
 source = "sparse+https://gambi.2lp.in/api/packages/lumen/cargo/"
-checksum = "f309c2507a1fb858dcfbe6ae15b2f5ec3d013a90a237d4d36a90fc8930ae5c60"
+checksum = "3b775208645fc3f7a15ecca3ca91ac50633f4b8487911c2ce1cc2775870db2e3"
 dependencies = [
  "clap",
  "serde",
