@@ -390,9 +390,9 @@ dependencies = [
 
 [[package]]
 name = "joaju-refs"
-version = "0.1.0-dev.12+20261117.e4890ce"
+version = "0.1.0-dev.13+20261117.88f9b8d"
 source = "sparse+https://gambi.2lp.in/api/packages/lumen/cargo/"
-checksum = "bc3de3523161f93311e9154385ecb1c9638543ad7de237cf876340ea9c13403d"
+checksum = "c23b6ceace87f8970f4f1753d1034dba7fe1e71e766998b35fc7ade9d2f25530"
 dependencies = [
  "regex",
  "serde",
