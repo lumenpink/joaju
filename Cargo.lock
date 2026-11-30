@@ -229,6 +229,12 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1d674e81391d1e1ab681a28d99df07927c6d4aa5b027d7da16ba32d1d21ecd99"
 
 [[package]]
+name = "fst"
+version = "0.4.7"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7ab85b9b05e3978cc9a9cf8fea7f01b494e1a09ed3037e16ba39edc7a29eb61a"
+
+[[package]]
 name = "futures-core"
 version = "0.3.34"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -349,11 +355,12 @@ dependencies = [
 
 [[package]]
 name = "joaju-lirica"
-version = "0.5.1-dev.31+20261104.6f7e9b7"
+version = "1.0.1-dev.9+20261129.a7da292"
 source = "sparse+https://gambi.2lp.in/api/packages/lumen/cargo/"
-checksum = "10ac6c153668b14d78823b53604529daa49de1a9fe94ac3a142b63279477daae"
+checksum = "1783a918ba1bd4d8465e1f6249456c41dfde466286f7163a41126771f0f2c2dc"
 dependencies = [
  "clap",
+ "fst",
  "serde",
  "serde_json",
  "thiserror",
