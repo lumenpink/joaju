@@ -457,9 +457,9 @@ dependencies = [
 
 [[package]]
 name = "joaju-wireframe"
-version = "0.1.0-dev.27+20261104.068b9ff"
+version = "0.1.0-dev.29+20261128.d5fbd91"
 source = "sparse+https://gambi.2lp.in/api/packages/lumen/cargo/"
-checksum = "4638a8b389812ee5e5667ff929a3d3c3e5b4e2d3518a0832c96094d26879735e"
+checksum = "1ac4a58a41d1e4fbf61a7541c52b5639b4ad18ae451fc2563f53fb0b60dc4c9d"
 dependencies = [
  "clap",
  "serde",

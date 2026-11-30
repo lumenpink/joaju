@@ -31,7 +31,7 @@ joaju-refs = { version = "=0.1.0-dev.13", registry = "gambi" }
 joaju-templates = { version = "=0.0.2-dev.33", registry = "gambi" }
 joaju-lirica = { version = "=1.0.1-dev.9", registry = "gambi" }
 joaju-slides = { version = "=0.1.0-dev.44", registry = "gambi" }
-joaju-wireframe = { version = "=0.1.0-dev.27", registry = "gambi" }
+joaju-wireframe = { version = "=0.1.0-dev.29", registry = "gambi" }
 joaju-sequence = { version = "=0.1.0-dev.34", registry = "gambi" }
 joaju-graph = { version = "=0.1.0-dev.34", registry = "gambi" }
 regex = "1"
