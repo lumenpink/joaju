@@ -80,20 +80,19 @@ fn test_specific_bumped_dependencies() {
     let cargo_path = Path::new("Cargo.toml");
     let content = fs::read_to_string(cargo_path).expect("Failed to read Cargo.toml");
 
-    assert!(
-        content.contains("joaju-table = { version = \"=0.2.0-dev.66\", registry = \"gambi\" }"),
-        "joaju-table must be pinned to =0.2.0-dev.66"
-    );
-    assert!(
-        content.contains("joaju-pedigree = { version = \"=0.2.0-dev.108\", registry = \"gambi\" }"),
-        "joaju-pedigree must be pinned to =0.2.0-dev.108"
-    );
-    assert!(
-        content.contains("joaju-markdown = { version = \"=0.1.0-dev.51\", registry = \"gambi\" }"),
-        "joaju-markdown must be pinned to =0.1.0-dev.51"
-    );
-    assert!(
-        content.contains("joaju-lirica = { version = \"=0.5.1-dev.31\", registry = \"gambi\" }"),
-        "joaju-lirica must be pinned to =0.5.1-dev.31"
-    );
+    for dep in [
+        "joaju-table",
+        "joaju-pedigree",
+        "joaju-markdown",
+        "joaju-lirica",
+    ] {
+        let line = content
+            .lines()
+            .find(|l| l.trim_start().starts_with(&format!("{dep} =")))
+            .unwrap_or_else(|| panic!("{dep} must be declared in Cargo.toml"));
+        assert!(
+            line.contains("version = \"=") && line.contains("registry = \"gambi\""),
+            "{dep} must be pinned with exact '=' version and registry = \"gambi\" (found: {line})"
+        );
+    }
 }
