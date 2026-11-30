@@ -410,9 +410,9 @@ dependencies = [
 
 [[package]]
 name = "joaju-sequence"
-version = "0.1.0-dev.32+20261104.1a511b6"
+version = "0.1.0-dev.34+20261128.fd3349e"
 source = "sparse+https://gambi.2lp.in/api/packages/lumen/cargo/"
-checksum = "72c4ec1458afa2e29ca6e4ab5db533bc03732720ea3e09f15e17599bbbfb647a"
+checksum = "3a4d2e23109005c76eea9ae784193c44ee9e19dcfe403f5d82c34b706d83e05a"
 dependencies = [
  "clap",
  "serde",
