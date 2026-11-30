@@ -422,9 +422,9 @@ dependencies = [
 
 [[package]]
 name = "joaju-slides"
-version = "0.1.0-dev.42+20261104.7499c55"
+version = "0.1.0-dev.44+20261128.7b1277d"
 source = "sparse+https://gambi.2lp.in/api/packages/lumen/cargo/"
-checksum = "cd0bdf8e47e57185b38b839c85b9452fb5130e453da6801ab21e7aac732667b7"
+checksum = "4cf9c7e212ac7f2505aba69771c886cf6ec62e7269335a7f390a88f1be452c2d"
 dependencies = [
  "clap",
  "serde",
