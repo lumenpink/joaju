@@ -448,9 +448,9 @@ dependencies = [
 
 [[package]]
 name = "joaju-templates"
-version = "0.0.2-dev.31+20261104.3654230"
+version = "0.0.2-dev.33+20261128.fe2e31c"
 source = "sparse+https://gambi.2lp.in/api/packages/lumen/cargo/"
-checksum = "e356c3bd781163dca29303accd6e93202fff4dca0fc0d6ddfaa0870dc6ca679f"
+checksum = "d2db8383aa7f64b3d6f91dcdc0b20bb0a96a31295ae9aeb0338458cdcc8eba40"
 dependencies = [
  "clap",
 ]
