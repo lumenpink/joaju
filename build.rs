@@ -4,6 +4,21 @@ use std::process::Command;
 
 const JOAJU_PDF_REQUIRED_VERSION: &str = "0.1.0-dev.47";
 
+/// Baixa a staticlib do joaju-pdf. O artefato e publico: o header de
+/// autorizacao so e enviado quando `token` esta presente.
+fn download_staticlib(url: &str, dest: &PathBuf, token: Option<&str>) -> bool {
+    let mut cmd = Command::new("curl");
+    cmd.arg("-s").arg("-f");
+    if let Some(t) = token {
+        cmd.arg("-H").arg(format!("Authorization: token {t}"));
+    }
+    cmd.arg("-o").arg(dest).arg(url);
+    match cmd.status() {
+        Ok(status) => status.success() && dest.exists(),
+        Err(_) => false,
+    }
+}
+
 fn main() {
     let out_dir = PathBuf::from(env::var("OUT_DIR").unwrap());
     let target = env::var("TARGET").unwrap_or_else(|_| "x86_64-unknown-linux-musl".to_string());
@@ -71,38 +86,25 @@ fn main() {
                 "https://gambi.2lp.in/api/packages/lumen/generic/joaju-pdf-static/{version}/{target_artifact}"
             );
 
-            let token = env::var("GAMBI_2LP_IN_TOKEN")
+            // Artefato publico: baixa sem token por padrao. Se uma variavel
+            // de token estiver definida, envia o header por compatibilidade;
+            // a ausencia de token nao e erro (joaju#102).
+            let token: Option<String> = env::var("GAMBI_2LP_IN_TOKEN")
                 .or_else(|_| env::var("GIT_2LP_TOKEN"))
                 .or_else(|_| env::var("REGISTRY_TOKEN"))
                 .or_else(|_| env::var("FORGEJO_TOKEN"))
-                .unwrap_or_else(|_| "2c1912103419968a307522910a2ebe375fa69ecc".to_string());
+                .ok()
+                .filter(|t| !t.trim().is_empty());
 
-            let status = Command::new("curl")
-                .arg("-s")
-                .arg("-f")
-                .arg("-H")
-                .arg(format!("Authorization: token {token}"))
-                .arg("-o")
-                .arg(&dest_lib)
-                .arg(&url)
-                .status();
+            let downloaded = download_staticlib(&url, &dest_lib, token.as_deref());
 
-            if status.is_err() || !status.unwrap().success() || !dest_lib.exists() {
+            if !downloaded {
                 let fallbacks = ["latest-dev", "0.1.0-dev", "0.1.0"];
                 for fb in fallbacks {
                     let fallback_url = format!(
                         "https://gambi.2lp.in/api/packages/lumen/generic/joaju-pdf-static/{fb}/{target_artifact}"
                     );
-                    let _ = Command::new("curl")
-                        .arg("-s")
-                        .arg("-f")
-                        .arg("-H")
-                        .arg(format!("Authorization: token {token}"))
-                        .arg("-o")
-                        .arg(&dest_lib)
-                        .arg(fallback_url)
-                        .status();
-                    if dest_lib.exists() {
+                    if download_staticlib(&fallback_url, &dest_lib, token.as_deref()) {
                         break;
                     }
                 }
