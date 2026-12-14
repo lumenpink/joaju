@@ -55,9 +55,11 @@ Segundo @silva2024 e [[santos2023]], o aprendizado profundo evoluiu rapidamente.
     let html = joaju::compile_markdown_to_html_with_base_dir(markdown, Some(&dir))
         .expect("Falha ao compilar markdown com referencias para html");
 
+    // Contrato v1 (joaju#101): a forma narrativa `@silva2024` renderiza
+    // "Silva (2024)" (seção 6.1 do contrato), nao mais "(SILVA, 2024)".
     assert!(
-        html.contains("SILVA, 2024") || html.contains("Silva, 2024"),
-        "HTML deve conter citacao de Silva: {}",
+        html.contains("Silva (2024)"),
+        "HTML deve conter citacao narrativa de Silva: {}",
         html
     );
     assert!(
