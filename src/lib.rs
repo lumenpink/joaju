@@ -30,7 +30,10 @@ pub use compiler::{
     compile_markdown_to_html, compile_markdown_to_html_with_base_dir,
     compile_markdown_to_html_with_source, compile_markdown_to_pdf,
     compile_markdown_to_pdf_with_options, compile_preprocessed_markdown_to_html,
-    compile_typst_to_pdf, CompileRequest, ReferenceNote, ReferenceSource,
+    compile_typst_to_pdf, parse_reference_note_v1, process_references_v1, resolve_references_v1,
+    AuthorName, CompileRequest, Extract, ReferenceDiagnostic, ReferenceDiagnosticKind,
+    ReferenceIndex, ReferenceNote, ReferenceNoteV1, ReferenceOutputMode, ReferenceResolution,
+    ReferenceSource,
 };
 pub use engine::chem;
 pub use engine::chem::render_chem;
@@ -51,7 +54,7 @@ pub use joaju_templates as templates;
 pub use preprocessor::preprocess_markdown;
 
 /// Prepara o texto Markdown aplicando a esteira canônica unificada Joaju:
-/// 1. Resolução de citações e anexação bibliográfica (via joaju-refs) usando [`ReferenceSource`].
+/// 1. Resolução de citações e anexação bibliográfica (contrato v1, `references_v1`) usando [`ReferenceSource`].
 /// 2. Remoção de comentários `%%...%%` (via joaju-markdown).
 /// 3. Conversão de callouts `> [!type]` (via joaju-markdown).
 /// 4. Conversão de realces `==...==` (via joaju-markdown).

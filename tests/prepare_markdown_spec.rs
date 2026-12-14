@@ -46,7 +46,8 @@ fn test_prepare_markdown_memory_references() {
 
     assert!(!output.contains("%%comentário%%"));
     assert!(output.contains(r##"href="#ref-silva2024""##));
-    assert!(output.contains("SILVA, 2024"));
+    // Contrato v1 (joaju#101): narrativa `@silva2024` vira "Silva (2024)".
+    assert!(output.contains("Silva (2024)"));
     assert!(output.contains("Tratado de Testes"));
 }
 
@@ -110,9 +111,10 @@ fn test_prepare_markdown_hybrid_resolution() {
     );
 
     assert!(output.contains(r##"href="#ref-marx1867""##));
-    assert!(output.contains("MARX, 1867"));
+    // Contrato v1 (joaju#101): narrativas viram "Marx (1867)" / "Smith (1776)".
+    assert!(output.contains("Marx (1867)"));
     assert!(output.contains(r##"href="#ref-smith1776""##));
-    assert!(output.contains("SMITH, 1776"));
+    assert!(output.contains("Smith (1776)"));
 }
 
 #[test]
@@ -137,5 +139,6 @@ fn test_compile_html_with_memory_source() {
             .expect("Falha ao compilar para HTML com source");
 
     assert!(html.contains(r##"href="#ref-tatupeba2025""##));
-    assert!(html.contains("PINK, 2025"));
+    // Contrato v1 (joaju#101): narrativa vira "Pink (2025)".
+    assert!(html.contains("Pink (2025)"));
 }

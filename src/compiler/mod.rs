@@ -4,12 +4,19 @@ use serde::Deserialize;
 
 pub mod html;
 pub mod references;
+pub mod references_v1;
 pub use html::{
     compile_markdown_to_html, compile_markdown_to_html_with_base_dir,
     compile_markdown_to_html_with_source, compile_preprocessed_markdown_to_html,
 };
 pub use references::{
-    resolve_and_process_references, resolve_references_with_source, ReferenceNote, ReferenceSource,
+    resolve_and_process_references, resolve_references_v1, resolve_references_v1_with_mode,
+    resolve_references_with_source, ReferenceNote, ReferenceSource,
+};
+pub use references_v1::{
+    parse_reference_note_v1, process_references_v1, AuthorName, Extract, ReferenceDiagnostic,
+    ReferenceDiagnosticKind, ReferenceIndex, ReferenceNoteV1, ReferenceOutputMode,
+    ReferenceResolution,
 };
 
 pub use joaju_markdown::{
@@ -18,7 +25,7 @@ pub use joaju_markdown::{
 };
 
 #[allow(unused_imports)]
-use joaju_templates::{REFERENCIAS_BIB, TEMPLATE_ABNT, TEMPLATE_UFSC, TRABALHO_UFSC_CSL};
+use joaju_templates::{TEMPLATE_ABNT, TEMPLATE_UFSC};
 
 #[derive(Debug, Deserialize)]
 pub struct CompileRequest {
@@ -153,7 +160,19 @@ pub fn compile_markdown_to_pdf_with_options(
     markdown: &str,
     template_override: Option<&str>,
 ) -> Result<Vec<u8>, String> {
-    let clean_md = markdown.trim();
+    let clean_md_owned;
+    let clean_md = {
+        // Contrato de referências v1 (joaju#101): o PDF usa o mesmo
+        // resolvedor do HTML, a partir dos MDs, em modo Markdown.
+        // Sem `.bib`/CSL embutido. Base: diretório de trabalho.
+        let resolved = references::resolve_references_v1_with_mode(
+            markdown,
+            Some(references::ReferenceSource::FileSystem(None)),
+            references_v1::ReferenceOutputMode::Markdown,
+        );
+        clean_md_owned = resolved.markdown;
+        clean_md_owned.trim()
+    };
     if clean_md.is_empty() {
         return Err("Conteúdo Markdown vazio".to_string());
     }
@@ -259,7 +278,6 @@ pub fn compile_markdown_to_pdf_with_options(
             typst_code.push_str(")\n\n");
             let clean_body = processed.replace("= REFERÊNCIAS BIBLIOGRÁFICAS", "");
             typst_code.push_str(&clean_body);
-            typst_code.push_str("\n\n#bibliography(\"referencias.bib\", title: \"REFERÊNCIAS BIBLIOGRÁFICAS\", style: \"trabalho-ufsc.csl\")\n");
         }
         Some("abnt") | Some("artigo") => {
             typst_code.push_str("#import \"template.typ\": abnt\n\n");
@@ -287,13 +305,10 @@ pub fn compile_markdown_to_pdf_with_options(
         }
     }
 
-    let mut file_resolver_assets: Vec<(&str, &[u8])> = assets
+    let file_resolver_assets: Vec<(&str, &[u8])> = assets
         .iter()
         .map(|(n, b)| (n.as_str(), b.as_slice()))
         .collect();
-    file_resolver_assets.push(("referencias.bib", REFERENCIAS_BIB.as_bytes()));
-    file_resolver_assets.push(("trabalho-ufsc.csl", TRABALHO_UFSC_CSL.as_bytes()));
-
     compile_typst_to_pdf_with_assets(&typst_code, file_resolver_assets)
 }
 
