@@ -2,6 +2,7 @@ services:
   # 1. Container principal (Compilador + R + Typst + Node.js)
   joaju:
     build: .
+    image: gambi.2lp.in/lumen/joaju:latest
     container_name: joaju
     restart: unless-stopped
     user: "1000:1000"
